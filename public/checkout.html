@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - GraceWell™ Senior Wellness Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    ✨  Call us: 1-800-GRACEWELL
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Grace<span>Well™</span> <small>Senior Wellness Store</small></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="index.html" class="btn-secondary">Back to Store</a>
+    </div>
+  </header>
+
+  <!-- Checkout Section -->
+  <section class="checkout-section">
+    <div class="container">
+      <h1>Secure Checkout</h1>
+      
+      <div class="checkout-container">
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h2>Order Summary</h2>
+          <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+          </div>
+          <div class="order-total">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">$0.00</span>
+            </div>
+            <div class="total-row">
+              <span>Shipping:</span>
+              <span id="shipping">$0.00</span>
+            </div>
+            <div class="total-row total">
+              <span>Total:</span>
+              <span id="total">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="payment-form">
+          <h2>Payment Information</h2>
+          
+          <!-- Customer Info -->
+          <div class="form-section">
+            <h3>Customer Information</h3>
+            <div class="form-group">
+              <label for="customerName">Full Name</label>
+              <input type="text" id="customerName" required>
+            </div>
+            <div class="form-group">
+              <label for="customerEmail">Email Address</label>
+              <input type="email" id="customerEmail" required>
+            </div>
+            <div class="form-group">
+              <label for="customerPhone">Phone Number</label>
+              <input type="tel" id="customerPhone" required>
+            </div>
+          </div>
+
+          <!-- Shipping Address -->
+          <div class="form-section">
+            <h3>Shipping Address</h3>
+            <div class="form-group">
+              <label for="addressLine1">Address Line 1</label>
+              <input type="text" id="addressLine1" required>
+            </div>
+            <div class="form-group">
+              <label for="addressLine2">Address Line 2 (Optional)</label>
+              <input type="text" id="addressLine2">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" required>
+              </div>
+              <div class="form-group">
+                <label for="state">State</label>
+                <input type="text" id="state" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="zipCode">ZIP Code</label>
+                <input type="text" id="zipCode" required>
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" required>
+                  <option value="US">United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="UK">United Kingdom</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-section">
+            <h3>Payment Method</h3>
+            <div id="card-element" class="card-element">
+              <!-- Stripe Card Element will be inserted here -->
+            </div>
+            <div id="card-errors" class="card-errors" role="alert"></div>
+          </div>
+
+          <!-- Terms and Conditions -->
+          <div class="form-section">
+            <div class="checkbox-group">
+              <input type="checkbox" id="termsAccepted" required>
+              <label for="termsAccepted">
+                I agree to the <a href="#" target="_blank">Terms and Conditions</a> and 
+                <a href="#" target="_blank">Privacy Policy</a>
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment Button -->
+          <button id="payment-button" class="btn-primary payment-btn" disabled>
+            <span id="button-text">Pay Now</span>
+            <div id="spinner" class="spinner" style="display: none;"></div>
+          </button>
+
+          <div class="secure-payment">
+            <p>🔒 Your payment information is secure and encrypted</p>
+            <p>Powered by Stripe</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 GraceWell™. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Payment Success Modal -->
+  <div id="successModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🎉 Payment Successful!</h2>
+      </div>
+      <div class="modal-body">
+        <div class="success-icon">✅</div>
+        <h3>Thank you for your order!</h3>
+        <p>Your order has been placed successfully. You will receive a confirmation email shortly.</p>
+        <div class="order-details">
+          <p><strong>Order ID:</strong> <span id="orderId"></span></p>
+          <p><strong>Total Amount:</strong> <span id="orderTotal"></span></p>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="window.location.href='index.html'">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

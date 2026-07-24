@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - GraceWell™ Senior Wellness Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    ✨ Free shipping on orders over $50 | Call us: 1-800-GRACEWELL
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Grace<span>Well™</span> <small>Senior Wellness Store</small></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="index.html" class="btn-secondary">Back to Store</a>
+    </div>
+  </header>
+
+  <!-- Login Section -->
+  <section class="login-section">
+    <div class="container">
+      <div class="login-container">
+        <div class="login-header">
+          <h1>Welcome to GraceWell™</h1>
+          <p>Sign in to your account to continue</p>
+        </div>
+
+        <!-- Login Tabs -->
+        <div class="login-tabs">
+          <button class="tab-btn active" data-tab="user">User Login</button>
+          <button class="tab-btn" data-tab="admin">Admin Login</button>
+        </div>
+
+        <!-- User Login Form -->
+        <form class="login-form active" id="userLoginForm">
+          <div class="form-group">
+            <label for="userEmail">Email Address</label>
+            <input type="email" id="userEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="userPassword">Password</label>
+            <input type="password" id="userPassword" name="password" required>
+          </div>
+          <button type="submit" class="btn-primary">Sign In</button>
+          <div class="form-footer">
+            <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+          </div>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form class="login-form" id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUsername">Admin Username</label>
+            <input type="text" id="adminUsername" name="username" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Admin Password</label>
+            <input type="password" id="adminPassword" name="password" required>
+          </div>
+          <button type="submit" class="btn-primary">Admin Sign In</button>
+        </form>
+
+        <!-- User Registration Form -->
+        <form class="login-form" id="registerForm">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" name="password" required>
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword">Confirm Password</label>
+            <input type="password" id="regConfirmPassword" name="confirmPassword" required>
+          </div>
+          <button type="submit" class="btn-primary">Create Account</button>
+          <div class="form-footer">
+            <p>Already have an account? <a href="#" id="showLogin">Sign in here</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 GraceWell™. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html> 

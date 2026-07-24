@@ -1,0 +1,18 @@
+/* GraceWell Warm & Trustworthy Styles */
+.App {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #FDF8F1; /* gracewell-cream */
+  min-height: 100vh;
+}
+
+/* Remove default React styles */
+.App-logo,
+.App-header,
+.App-link {
+  display: none;
+}
+
+/* Custom shadow for cards */
+.gracewell-shadow {
+  box-shadow: 0 10px 30px rgba(141, 170, 145, 0.1);
+}
